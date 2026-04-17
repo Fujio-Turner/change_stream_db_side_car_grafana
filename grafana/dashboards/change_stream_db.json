@@ -23,7 +23,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "stat",
       "id": 301,
@@ -72,14 +72,19 @@
       "targets": [
         {
           "expr": "changes_worker_process_cpu_percent",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "stat",
       "id": 302,
@@ -120,14 +125,19 @@
       "targets": [
         {
           "expr": "changes_worker_process_memory_rss_bytes",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "stat",
       "id": 303,
@@ -168,14 +178,19 @@
       "targets": [
         {
           "expr": "changes_worker_process_memory_vms_bytes",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "stat",
       "id": 304,
@@ -224,14 +239,19 @@
       "targets": [
         {
           "expr": "changes_worker_process_memory_percent",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "stat",
       "id": 305,
@@ -279,14 +299,19 @@
       "targets": [
         {
           "expr": "changes_worker_process_open_fds",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "stat",
       "id": 306,
@@ -326,18 +351,28 @@
       "targets": [
         {
           "expr": "changes_worker_process_threads",
-          "legendFormat": "OS threads"
+          "legendFormat": "OS threads",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_python_threads_active",
-          "legendFormat": "Python threads"
+          "legendFormat": "Python threads",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "timeseries",
       "id": 310,
@@ -374,18 +409,28 @@
       "targets": [
         {
           "expr": "rate(changes_worker_process_cpu_user_seconds_total[5m])",
-          "legendFormat": "User CPU /s"
+          "legendFormat": "User CPU /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_process_cpu_system_seconds_total[5m])",
-          "legendFormat": "System CPU /s"
+          "legendFormat": "System CPU /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "timeseries",
       "id": 311,
@@ -422,18 +467,28 @@
       "targets": [
         {
           "expr": "changes_worker_process_memory_rss_bytes",
-          "legendFormat": "RSS"
+          "legendFormat": "RSS",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_process_memory_vms_bytes",
-          "legendFormat": "VMS"
+          "legendFormat": "VMS",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "timeseries",
       "id": 312,
@@ -469,18 +524,28 @@
       "targets": [
         {
           "expr": "changes_worker_process_threads",
-          "legendFormat": "OS Threads"
+          "legendFormat": "OS Threads",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_python_threads_active",
-          "legendFormat": "Python Threads"
+          "legendFormat": "Python Threads",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "timeseries",
       "id": 313,
@@ -516,22 +581,37 @@
       "targets": [
         {
           "expr": "rate(changes_worker_python_gc_gen0_collections_total[5m])",
-          "legendFormat": "Gen 0 /s"
+          "legendFormat": "Gen 0 /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_python_gc_gen1_collections_total[5m])",
-          "legendFormat": "Gen 1 /s"
+          "legendFormat": "Gen 1 /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_python_gc_gen2_collections_total[5m])",
-          "legendFormat": "Gen 2 /s"
+          "legendFormat": "Gen 2 /s",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "timeseries",
       "id": 314,
@@ -567,22 +647,37 @@
       "targets": [
         {
           "expr": "changes_worker_python_gc_gen0_count",
-          "legendFormat": "Gen 0 objects"
+          "legendFormat": "Gen 0 objects",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_python_gc_gen1_count",
-          "legendFormat": "Gen 1 objects"
+          "legendFormat": "Gen 1 objects",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_python_gc_gen2_count",
-          "legendFormat": "Gen 2 objects"
+          "legendFormat": "Gen 2 objects",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "timeseries",
       "id": 315,
@@ -619,18 +714,28 @@
       "targets": [
         {
           "expr": "changes_worker_system_cpu_percent",
-          "legendFormat": "System CPU %"
+          "legendFormat": "System CPU %",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_system_memory_percent",
-          "legendFormat": "System Memory %"
+          "legendFormat": "System Memory %",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "timeseries",
       "id": 316,
@@ -667,26 +772,46 @@
       "targets": [
         {
           "expr": "changes_worker_system_memory_total_bytes",
-          "legendFormat": "Total"
+          "legendFormat": "Total",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_system_memory_used_bytes",
-          "legendFormat": "Used"
+          "legendFormat": "Used",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_system_memory_available_bytes",
-          "legendFormat": "Available"
+          "legendFormat": "Available",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_system_swap_used_bytes",
-          "legendFormat": "Swap Used"
+          "legendFormat": "Swap Used",
+          "refId": "D",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "timeseries",
       "id": 317,
@@ -723,22 +848,37 @@
       "targets": [
         {
           "expr": "changes_worker_system_disk_total_bytes",
-          "legendFormat": "Total"
+          "legendFormat": "Total",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_system_disk_used_bytes",
-          "legendFormat": "Used"
+          "legendFormat": "Used",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_system_disk_free_bytes",
-          "legendFormat": "Free"
+          "legendFormat": "Free",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "timeseries",
       "id": 318,
@@ -761,8 +901,8 @@
             "lineWidth": 2,
             "axisCenteredZero": true,
             "axisGridShow": true
-            },
-            "unit": "Bps"
+          },
+          "unit": "Bps"
         },
         "overrides": [
           {
@@ -802,18 +942,28 @@
       "targets": [
         {
           "expr": "rate(changes_worker_system_network_bytes_sent_total[5m])",
-          "legendFormat": "TX bytes /s"
+          "legendFormat": "TX bytes /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_system_network_bytes_recv_total[5m])",
-          "legendFormat": "RX bytes /s"
+          "legendFormat": "RX bytes /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "timeseries",
       "id": 319,
@@ -836,8 +986,8 @@
             "lineWidth": 2,
             "axisCenteredZero": true,
             "axisGridShow": true
-            },
-            "unit": "pps"
+          },
+          "unit": "pps"
         },
         "overrides": [
           {
@@ -877,26 +1027,46 @@
       "targets": [
         {
           "expr": "rate(changes_worker_system_network_packets_sent_total[5m])",
-          "legendFormat": "TX packets /s"
+          "legendFormat": "TX packets /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_system_network_packets_recv_total[5m])",
-          "legendFormat": "RX packets /s"
+          "legendFormat": "RX packets /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_system_network_errout_total[5m])",
-          "legendFormat": "TX errors /s"
+          "legendFormat": "TX errors /s",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_system_network_errin_total[5m])",
-          "legendFormat": "RX errors /s"
+          "legendFormat": "RX errors /s",
+          "refId": "D",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "timeseries",
       "id": 320,
@@ -933,18 +1103,28 @@
       "targets": [
         {
           "expr": "changes_worker_log_dir_size_bytes",
-          "legendFormat": "Log Dir"
+          "legendFormat": "Log Dir",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_cbl_db_size_bytes",
-          "legendFormat": "CBL DB"
+          "legendFormat": "CBL DB",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "timeseries",
       "id": 321,
@@ -980,14 +1160,19 @@
       "targets": [
         {
           "expr": "changes_worker_process_open_fds",
-          "legendFormat": "Open FDs"
+          "legendFormat": "Open FDs",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "stat",
       "id": 322,
@@ -1036,14 +1221,19 @@
       "targets": [
         {
           "expr": "changes_worker_system_disk_percent",
-          "legendFormat": "Disk %"
+          "legendFormat": "Disk %",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "stat",
       "id": 323,
@@ -1083,14 +1273,19 @@
       "targets": [
         {
           "expr": "changes_worker_system_cpu_count",
-          "legendFormat": "CPU Cores"
+          "legendFormat": "CPU Cores",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "stat",
       "id": 324,
@@ -1131,14 +1326,19 @@
       "targets": [
         {
           "expr": "changes_worker_system_swap_total_bytes",
-          "legendFormat": "Swap Total"
+          "legendFormat": "Swap Total",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "type": "stat",
       "id": 325,
@@ -1187,7 +1387,12 @@
       "targets": [
         {
           "expr": "changes_worker_system_swap_used_bytes",
-          "legendFormat": "Swap Used"
+          "legendFormat": "Swap Used",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ]
     },
@@ -1206,7 +1411,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1246,7 +1451,12 @@
       "targets": [
         {
           "expr": "changes_worker_uptime_seconds",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Time in seconds since the change_stream_db worker process started. A reset to zero indicates a restart. Use this to track container uptime and detect unexpected restarts."
@@ -1254,7 +1464,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1293,7 +1503,12 @@
       "targets": [
         {
           "expr": "changes_worker_poll_cycles_total",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Total number of completed _changes feed poll cycles. Each cycle is one HTTP request to the Sync Gateway or Couchbase Server _changes endpoint. A steadily increasing count means the worker is actively polling for new changes."
@@ -1301,7 +1516,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1344,7 +1559,12 @@
       "targets": [
         {
           "expr": "changes_worker_poll_errors_total",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Total number of _changes poll requests that returned an error (e.g. network timeout, HTTP 5xx). A rising count indicates connectivity problems between the worker and the source database. Turns red when any errors are present."
@@ -1352,7 +1572,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1391,7 +1611,12 @@
       "targets": [
         {
           "expr": "changes_worker_checkpoint_seq",
-          "legendFormat": "seq={{seq}}"
+          "legendFormat": "seq={{seq}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "The current sequence number stored in the checkpoint. This represents how far the worker has progressed through the _changes feed. If this value stops advancing, the worker may be stuck or the source has no new changes."
@@ -1399,7 +1624,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1438,7 +1663,12 @@
       "targets": [
         {
           "expr": "changes_worker_changes_received_total",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Total number of individual change entries received from the _changes feed across all poll cycles. Compare with 'Changes Processed' in the PROCESSING section to see how many were forwarded vs. filtered out."
@@ -1446,7 +1676,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1486,7 +1716,12 @@
       "targets": [
         {
           "expr": "changes_worker_bytes_received_total",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Total bytes received from the _changes feed responses, bulk_get document fetches, and individual document GET requests. Useful for estimating network bandwidth consumption from the source database."
@@ -1494,7 +1729,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1531,11 +1766,21 @@
       "targets": [
         {
           "expr": "rate(changes_worker_changes_received_total[5m])",
-          "legendFormat": "Received /s"
+          "legendFormat": "Received /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_last_batch_size",
-          "legendFormat": "Last Batch Size"
+          "legendFormat": "Last Batch Size",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Per-second rate of changes arriving from the _changes feed (5-minute moving average), overlaid with the size of the most recent batch. A large gap between received rate and batch size may indicate bursty traffic patterns."
@@ -1543,7 +1788,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1579,15 +1824,30 @@
       "targets": [
         {
           "expr": "changes_worker_changes_request_time_seconds{quantile=\"0.5\"}",
-          "legendFormat": "p50"
+          "legendFormat": "p50",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_changes_request_time_seconds{quantile=\"0.9\"}",
-          "legendFormat": "p90"
+          "legendFormat": "p90",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_changes_request_time_seconds{quantile=\"0.99\"}",
-          "legendFormat": "p99"
+          "legendFormat": "p99",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Latency percentiles (p50, p90, p99) for the HTTP request to the _changes endpoint. High p99 values may indicate network congestion, a slow source database, or large change batches being returned. Measured in seconds."
@@ -1595,7 +1855,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1630,11 +1890,21 @@
       "targets": [
         {
           "expr": "rate(changes_worker_poll_cycles_total[5m])",
-          "legendFormat": "Poll Cycles /s"
+          "legendFormat": "Poll Cycles /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_poll_errors_total[5m])",
-          "legendFormat": "Poll Errors /s"
+          "legendFormat": "Poll Errors /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Per-second rate of completed poll cycles and poll errors over a 5-minute window. The ratio of errors to cycles shows the poll failure rate. Sustained errors may indicate the source endpoint is degraded or unreachable."
@@ -1642,7 +1912,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1680,11 +1950,21 @@
       "targets": [
         {
           "expr": "rate(changes_worker_feed_deletes_seen_total[5m])",
-          "legendFormat": "Deletes Seen /s"
+          "legendFormat": "Deletes Seen /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_feed_removes_seen_total[5m])",
-          "legendFormat": "Removes Seen /s"
+          "legendFormat": "Removes Seen /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Rate of changes in the _changes feed that carry deleted=true or removed=true flags. Deletes mean the document was deleted; removes mean the document was removed from a Sync Gateway channel. These are counted before any filtering is applied."
@@ -1692,7 +1972,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1728,7 +2008,12 @@
       "targets": [
         {
           "expr": "rate(changes_worker_bytes_received_total[5m])",
-          "legendFormat": "Bytes Received /s"
+          "legendFormat": "Bytes Received /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Per-second byte throughput from all inbound sources (_changes feed, bulk_get, and individual doc GETs). Use this to monitor network ingress bandwidth and detect throughput anomalies or saturation."
@@ -1736,7 +2021,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1771,15 +2056,30 @@
       "targets": [
         {
           "expr": "rate(changes_worker_stream_reconnects_total[5m])",
-          "legendFormat": "Reconnects /s"
+          "legendFormat": "Reconnects /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_stream_messages_total[5m])",
-          "legendFormat": "Messages /s"
+          "legendFormat": "Messages /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_stream_parse_errors_total[5m])",
-          "legendFormat": "Parse Errors /s"
+          "legendFormat": "Parse Errors /s",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Rate of WebSocket/SSE stream events. 'Messages' counts received stream frames. 'Reconnects' counts how often the stream connection was re-established. 'Parse Errors' indicates malformed messages that could not be decoded."
@@ -1799,7 +2099,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1838,7 +2138,12 @@
       "targets": [
         {
           "expr": "changes_worker_changes_processed_total",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Total number of changes that were successfully processed and forwarded to the output stage. Compare with 'Changes Received' (INPUT section) \u2014 the difference equals filtered + skipped changes."
@@ -1846,7 +2151,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1885,7 +2190,12 @@
       "targets": [
         {
           "expr": "changes_worker_changes_filtered_total",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Total number of changes that were filtered out before reaching the output stage. This includes both deleted and removed documents. A high filtered count is normal when delete/remove filtering is enabled in the configuration."
@@ -1893,7 +2203,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1932,7 +2242,12 @@
       "targets": [
         {
           "expr": "changes_worker_mapper_matched_total",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Total number of documents that matched a schema mapper definition. Only matched documents proceed to SQL operation generation. If this number is much lower than 'Changes Processed', many documents may not have a matching schema."
@@ -1940,7 +2255,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -1979,7 +2294,12 @@
       "targets": [
         {
           "expr": "changes_worker_mapper_skipped_total",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Total number of documents that did not match any schema mapper definition and were skipped. These documents were received but had no corresponding mapping rule. Review your mapper configuration if this number is unexpectedly high."
@@ -1987,7 +2307,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2026,7 +2346,12 @@
       "targets": [
         {
           "expr": "changes_worker_mapper_ops_total",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Total number of SQL operations (INSERT, UPDATE, DELETE, UPSERT) generated by all schema mappers. A single document can produce multiple SQL ops if mapped to multiple tables. This is the total workload sent to the RDBMS."
@@ -2034,7 +2359,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2073,7 +2398,12 @@
       "targets": [
         {
           "expr": "changes_worker_dead_letter_total",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Total documents written to the dead letter queue because they failed processing after all retries were exhausted. These documents need manual investigation. Any non-zero value here requires attention."
@@ -2081,7 +2411,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2116,19 +2446,39 @@
       "targets": [
         {
           "expr": "rate(changes_worker_changes_processed_total[5m])",
-          "legendFormat": "Processed /s"
+          "legendFormat": "Processed /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_changes_filtered_total[5m])",
-          "legendFormat": "Filtered /s"
+          "legendFormat": "Filtered /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_changes_deleted_total[5m])",
-          "legendFormat": "Deleted /s"
+          "legendFormat": "Deleted /s",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_changes_removed_total[5m])",
-          "legendFormat": "Removed /s"
+          "legendFormat": "Removed /s",
+          "refId": "D",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Per-second rates of changes at each processing stage: Processed (forwarded), Filtered (dropped due to delete/remove rules), Deleted (filtered specifically for deleted docs), and Removed (filtered for channel-removed docs)."
@@ -2136,7 +2486,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2171,15 +2521,30 @@
       "targets": [
         {
           "expr": "rate(changes_worker_mapper_matched_total[5m])",
-          "legendFormat": "Matched /s"
+          "legendFormat": "Matched /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_mapper_skipped_total[5m])",
-          "legendFormat": "Skipped /s"
+          "legendFormat": "Skipped /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_mapper_errors_total[5m])",
-          "legendFormat": "Errors /s"
+          "legendFormat": "Errors /s",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Per-second rate of schema mapper outcomes. 'Matched' = documents that found a mapper rule. 'Skipped' = no mapper matched. 'Errors' = mapper threw an exception (e.g. missing required field, type mismatch). Errors may result in dead letters."
@@ -2187,7 +2552,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2222,7 +2587,12 @@
       "targets": [
         {
           "expr": "rate(changes_worker_mapper_ops_total[5m])",
-          "legendFormat": "SQL Ops /s"
+          "legendFormat": "SQL Ops /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Per-second rate of SQL operations generated by all schema mappers. This represents the total SQL statement throughput being prepared for the output RDBMS. Spikes correlate with bursts of matched documents in the _changes feed."
@@ -2230,7 +2600,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2265,11 +2635,21 @@
       "targets": [
         {
           "expr": "rate(changes_worker_batches_total[5m])",
-          "legendFormat": "Batches /s"
+          "legendFormat": "Batches /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_batches_failed_total[5m])",
-          "legendFormat": "Failed /s"
+          "legendFormat": "Failed /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Per-second rate of batch completions and failures. A 'batch' groups multiple changes for efficient processing. 'Failed' batches occur when the output endpoint is unreachable \u2014 their changes will be retried or dead-lettered."
@@ -2277,7 +2657,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2312,7 +2692,12 @@
       "targets": [
         {
           "expr": "rate(changes_worker_dead_letter_total[5m])",
-          "legendFormat": "Dead Letters /s"
+          "legendFormat": "Dead Letters /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Per-second rate of documents entering the dead letter queue. Any sustained rate above zero indicates persistent processing failures. Dead-lettered documents are saved locally for manual review and replay."
@@ -2320,7 +2705,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2356,15 +2741,30 @@
       "targets": [
         {
           "expr": "changes_worker_batch_processing_time_seconds{quantile=\"0.5\"}",
-          "legendFormat": "p50"
+          "legendFormat": "p50",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_batch_processing_time_seconds{quantile=\"0.9\"}",
-          "legendFormat": "p90"
+          "legendFormat": "p90",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_batch_processing_time_seconds{quantile=\"0.99\"}",
-          "legendFormat": "p99"
+          "legendFormat": "p99",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Time to process a complete batch of changes through the pipeline (schema mapping + SQL generation + output), shown as p50/p90/p99 percentiles. High values may indicate slow mapper logic, large batches, or downstream RDBMS latency."
@@ -2372,7 +2772,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2407,19 +2807,39 @@
       "targets": [
         {
           "expr": "rate(changes_worker_checkpoint_saves_total[5m])",
-          "legendFormat": "Saves /s"
+          "legendFormat": "Saves /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_checkpoint_save_errors_total[5m])",
-          "legendFormat": "Save Errors /s"
+          "legendFormat": "Save Errors /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_checkpoint_loads_total[5m])",
-          "legendFormat": "Loads /s"
+          "legendFormat": "Loads /s",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_checkpoint_load_errors_total[5m])",
-          "legendFormat": "Load Errors /s"
+          "legendFormat": "Load Errors /s",
+          "refId": "D",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Rate of checkpoint persistence operations. 'Saves' = writing the current sequence to durable storage. 'Loads' = reading the checkpoint at startup. 'Errors' = save failed (falls back to local file). Checkpoint errors risk duplicate processing on restart."
@@ -2427,7 +2847,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2462,15 +2882,30 @@
       "targets": [
         {
           "expr": "rate(changes_worker_docs_fetched_total[5m])",
-          "legendFormat": "Docs Fetched /s"
+          "legendFormat": "Docs Fetched /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_doc_fetch_requests_total[5m])",
-          "legendFormat": "Fetch Requests /s"
+          "legendFormat": "Fetch Requests /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_doc_fetch_errors_total[5m])",
-          "legendFormat": "Fetch Errors /s"
+          "legendFormat": "Fetch Errors /s",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Per-second rate of document body fetches via bulk_get or individual GET requests. These are full document retrievals needed when the _changes feed only returns metadata. 'Errors' indicates failed fetch attempts that may cause document skips."
@@ -2478,7 +2913,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2514,15 +2949,30 @@
       "targets": [
         {
           "expr": "changes_worker_doc_fetch_time_seconds{quantile=\"0.5\"}",
-          "legendFormat": "p50"
+          "legendFormat": "p50",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_doc_fetch_time_seconds{quantile=\"0.9\"}",
-          "legendFormat": "p90"
+          "legendFormat": "p90",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_doc_fetch_time_seconds{quantile=\"0.99\"}",
-          "legendFormat": "p99"
+          "legendFormat": "p99",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Latency percentiles (p50, p90, p99) for fetching document bodies via bulk_get or individual GET. High latency here adds directly to batch processing time. Values are in seconds."
@@ -2530,7 +2980,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2565,11 +3015,21 @@
       "targets": [
         {
           "expr": "rate(changes_worker_retries_total[5m])",
-          "legendFormat": "Retries /s"
+          "legendFormat": "Retries /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_retry_exhausted_total[5m])",
-          "legendFormat": "Exhausted /s"
+          "legendFormat": "Exhausted /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Per-second rate of HTTP retry attempts across all outbound requests (source polling, doc fetches, output writes). 'Exhausted' means all retry attempts failed \u2014 these requests are abandoned and may produce dead letters."
@@ -2577,7 +3037,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2613,7 +3073,12 @@
       "targets": [
         {
           "expr": "changes_worker_active_tasks",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Number of document processing tasks currently in-flight. This gauge shows the worker's concurrency level. A sustained high value relative to the configured concurrency limit indicates the worker is at capacity."
@@ -2633,7 +3098,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2691,7 +3156,12 @@
       "targets": [
         {
           "expr": "changes_worker_output_endpoint_up",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Whether the downstream output endpoint (RDBMS or HTTP target) is currently reachable. UP (green) = the last health check succeeded. DOWN (red) = the endpoint is unreachable and output requests will fail."
@@ -2699,7 +3169,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2738,7 +3208,12 @@
       "targets": [
         {
           "expr": "changes_worker_output_requests_total",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Total number of HTTP requests sent to the output endpoint (RDBMS proxy or direct HTTP target). This includes all methods (PUT, DELETE) and both successful and failed attempts."
@@ -2746,7 +3221,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2785,7 +3260,12 @@
       "targets": [
         {
           "expr": "changes_worker_output_success_total",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Total number of output requests that received a successful HTTP response (2xx status). Compare with 'Output Requests' to calculate the overall success rate."
@@ -2793,7 +3273,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2836,7 +3316,12 @@
       "targets": [
         {
           "expr": "changes_worker_output_errors_total",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Total number of output requests that failed (network error, timeout, or non-2xx HTTP response). Turns red when any errors are present. Sustained errors combined with 'Output Endpoint DOWN' indicate a downstream outage."
@@ -2844,7 +3329,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2883,7 +3368,12 @@
       "targets": [
         {
           "expr": "changes_worker_output_skipped_total",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Total number of documents skipped at the output stage because no mapper produced any SQL operations for them, or the mapper returned an empty operation list. These are documents that matched no output rules."
@@ -2891,7 +3381,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2931,7 +3421,12 @@
       "targets": [
         {
           "expr": "changes_worker_bytes_output_total",
-          "legendFormat": "{{src}} / {{database}}"
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Total bytes sent to the output endpoint across all HTTP requests. Useful for monitoring egress bandwidth to the downstream RDBMS or HTTP target and estimating data transfer costs."
@@ -2939,7 +3434,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -2974,19 +3469,39 @@
       "targets": [
         {
           "expr": "rate(changes_worker_output_requests_total[5m])",
-          "legendFormat": "Requests /s"
+          "legendFormat": "Requests /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_output_success_total[5m])",
-          "legendFormat": "Success /s"
+          "legendFormat": "Success /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_output_errors_total[5m])",
-          "legendFormat": "Errors /s"
+          "legendFormat": "Errors /s",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_output_skipped_total[5m])",
-          "legendFormat": "Skipped /s"
+          "legendFormat": "Skipped /s",
+          "refId": "D",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Per-second rates of output HTTP requests broken down by outcome: total Requests, Success (2xx), Errors (failures), and Skipped (no-op). The gap between Requests and Success+Errors represents in-flight or queued requests."
@@ -2994,7 +3509,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -3030,15 +3545,30 @@
       "targets": [
         {
           "expr": "changes_worker_output_response_time_seconds{quantile=\"0.5\"}",
-          "legendFormat": "p50"
+          "legendFormat": "p50",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_output_response_time_seconds{quantile=\"0.9\"}",
-          "legendFormat": "p90"
+          "legendFormat": "p90",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_output_response_time_seconds{quantile=\"0.99\"}",
-          "legendFormat": "p99"
+          "legendFormat": "p99",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Latency percentiles (p50, p90, p99) for output HTTP responses. This measures the round-trip time from sending the SQL payload to receiving the RDBMS response. High p99 values may indicate slow queries, lock contention, or network issues."
@@ -3046,7 +3576,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -3084,7 +3614,12 @@
       "targets": [
         {
           "expr": "rate(changes_worker_output_requests_by_method_total[5m])",
-          "legendFormat": "{{method}}"
+          "legendFormat": "{{method}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Output request rate broken down by HTTP method. PUT requests typically represent INSERT/UPDATE/UPSERT operations to the RDBMS. DELETE requests represent document deletion propagation. Stacked bars show the method mix over time."
@@ -3092,7 +3627,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -3130,7 +3665,12 @@
       "targets": [
         {
           "expr": "rate(changes_worker_output_errors_by_method_total[5m])",
-          "legendFormat": "{{method}} errors"
+          "legendFormat": "{{method}} errors",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Output error rate broken down by HTTP method. Shows which operation types (PUT vs DELETE) are failing. Method-specific errors may indicate schema issues (PUT failures) or foreign key constraints (DELETE failures) in the target RDBMS."
@@ -3138,7 +3678,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -3174,7 +3714,12 @@
       "targets": [
         {
           "expr": "rate(changes_worker_bytes_output_total[5m])",
-          "legendFormat": "Bytes Output /s"
+          "legendFormat": "Bytes Output /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Per-second byte throughput to the output endpoint. Use this to monitor egress bandwidth and detect throughput drops that may indicate downstream bottlenecks or network issues between the worker and the RDBMS."
@@ -3182,7 +3727,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -3217,11 +3762,21 @@
       "targets": [
         {
           "expr": "rate(changes_worker_health_probes_total[5m])",
-          "legendFormat": "Probes /s"
+          "legendFormat": "Probes /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "rate(changes_worker_health_probe_failures_total[5m])",
-          "legendFormat": "Failures /s"
+          "legendFormat": "Failures /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Per-second rate of health check probes sent to the output endpoint and their failures. Probes verify the downstream RDBMS or HTTP target is reachable. Sustained probe failures will cause the worker to pause output and queue changes."
@@ -3229,7 +3784,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "prometheus"
       },
       "fieldConfig": {
         "defaults": {
@@ -3265,18 +3820,436 @@
       "targets": [
         {
           "expr": "changes_worker_health_probe_time_seconds{quantile=\"0.5\"}",
-          "legendFormat": "p50"
+          "legendFormat": "p50",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_health_probe_time_seconds{quantile=\"0.9\"}",
-          "legendFormat": "p90"
+          "legendFormat": "p90",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         },
         {
           "expr": "changes_worker_health_probe_time_seconds{quantile=\"0.99\"}",
-          "legendFormat": "p99"
+          "legendFormat": "p99",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
         }
       ],
       "description": "Latency percentiles (p50, p90, p99) for health check probes to the output endpoint. These are lightweight connectivity checks. High probe latency may precede full output failures and serves as an early warning indicator."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "type": "stat",
+      "id": 70,
+      "title": "DB Retries",
+      "description": "Total retry attempts for transient database errors (deadlocks, serialization failures, connection drops). Each retry uses exponential backoff starting at backoff_base_seconds (default 0.5s) up to backoff_max_seconds (default 10s). Compare with 'DB Retry Exhausted' to see how often retries succeed.",
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 0,
+        "y": 173
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_db_retries_total",
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "type": "stat",
+      "id": 71,
+      "title": "DB Retry Exhausted",
+      "description": "Total times all retry attempts (default max_retries=3) were exhausted for a transient database error. These operations are returned to the caller with retryable info and typically end up in the dead letter queue. Any non-zero value means data was not written to the RDBMS.",
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 5,
+        "y": 173
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_db_retry_exhausted_total",
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "type": "stat",
+      "id": 72,
+      "title": "DB Transient Errors",
+      "description": "Total transient database errors encountered (classified by SQL state code). Includes: deadlocks (40P01), serialization failures (40001), and connection errors (08xxx, 57xxx). These are automatically retried with exponential backoff. Frequent transient errors may indicate high DB contention or an unstable connection.",
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 10,
+        "y": 173
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_db_transient_errors_total",
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "type": "stat",
+      "id": 73,
+      "title": "DB Permanent Errors",
+      "description": "Total permanent database errors that will NOT be retried. Classified by SQL state: constraint violations (23xxx \u2014 unique, FK, not-null), data type errors (22xxx \u2014 invalid input, overflow), and schema errors (42xxx \u2014 missing table/column, permission denied). These are immediately returned with retryable: False and sent to the dead letter queue.",
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 15,
+        "y": 173
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_db_permanent_errors_total",
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "type": "stat",
+      "id": 74,
+      "title": "DB Pool Reconnects",
+      "description": "Total times the asyncpg connection pool was torn down and recreated due to connection-class errors (SQL states 08xxx, 57xxx). A pool reconnect closes all existing connections and establishes new ones. Frequent reconnects indicate network instability or database restarts.",
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 173
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_db_pool_reconnects_total",
+          "legendFormat": "{{src}} / {{database}}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "type": "timeseries",
+      "id": 75,
+      "title": "DB Errors: Transient vs Permanent Rate",
+      "description": "Per-second rate of database errors by classification. Transient errors (deadlocks, serialization, connection) are retried automatically. Permanent errors (constraint violations, type mismatches, schema errors) are sent directly to the dead letter queue. A sustained transient error rate indicates DB contention; permanent errors indicate mapper or schema mismatches that need code/config fixes.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 177
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 15,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "expr": "rate(changes_worker_db_transient_errors_total[5m])",
+          "legendFormat": "Transient /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        },
+        {
+          "expr": "rate(changes_worker_db_permanent_errors_total[5m])",
+          "legendFormat": "Permanent /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "type": "timeseries",
+      "id": 76,
+      "title": "DB Retries, Exhausted & Pool Reconnects Rate",
+      "description": "Per-second rate of retry attempts, exhausted retries, and pool reconnects. 'Retries' shows how often the exponential backoff loop fires. 'Exhausted' means all max_retries attempts failed \u2014 the document is dead-lettered. 'Pool Reconnects' shows full connection pool teardown/rebuild events triggered by connection-class errors (08xxx/57xxx).",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 177
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 15,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "expr": "rate(changes_worker_db_retries_total[5m])",
+          "legendFormat": "Retries /s",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        },
+        {
+          "expr": "rate(changes_worker_db_retry_exhausted_total[5m])",
+          "legendFormat": "Exhausted /s",
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        },
+        {
+          "expr": "rate(changes_worker_db_pool_reconnects_total[5m])",
+          "legendFormat": "Pool Reconnects /s",
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ]
     }
   ],
   "refresh": "10s",
@@ -3295,5 +4268,5 @@
   "timezone": "browser",
   "title": "Change Stream DB",
   "uid": "change-stream-db",
-  "version": 3
+  "version": 5
 }
