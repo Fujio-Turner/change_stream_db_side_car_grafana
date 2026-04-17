@@ -1,0 +1,3299 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 300,
+      "title": "\u2501\u2501\u2501  SYSTEM (Process & Host)  \u2501\u2501\u2501",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "stat",
+      "id": 301,
+      "title": "Process CPU %",
+      "description": "Current CPU utilization of the change_stream_db process as a percentage of one core. Values above 100% indicate multi-core usage. Sustained high values may indicate a processing bottleneck or runaway loop.",
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_process_cpu_percent",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "stat",
+      "id": 302,
+      "title": "RSS Memory",
+      "description": "Resident Set Size \u2014 the amount of physical RAM currently used by the process. This is the most useful memory metric for capacity planning. A steadily growing RSS may indicate a memory leak.",
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_process_memory_rss_bytes",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "stat",
+      "id": 303,
+      "title": "VMS Memory",
+      "description": "Virtual Memory Size \u2014 the total virtual address space reserved by the process, including memory-mapped files, shared libraries, and swap. Always larger than RSS. Large VMS with small RSS is usually normal.",
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_process_memory_vms_bytes",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "stat",
+      "id": 304,
+      "title": "Memory %",
+      "description": "Percentage of total system RAM used by the change_stream_db process. Useful for alerting \u2014 values approaching the container memory limit may trigger OOM kills.",
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_process_memory_percent",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "stat",
+      "id": 305,
+      "title": "Open FDs",
+      "description": "Number of file descriptors currently open by the process (sockets, files, pipes). A rising count that never decreases may indicate a file descriptor leak. Compare against the OS limit (usually 1024 default).",
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 800
+              },
+              {
+                "color": "red",
+                "value": 950
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_process_open_fds",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "stat",
+      "id": 306,
+      "title": "Threads",
+      "description": "Number of OS-level threads in the process and active Python threads from the threading module. A growing thread count may indicate thread pool exhaustion or threads that are not being cleaned up.",
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 1
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_process_threads",
+          "legendFormat": "OS threads"
+        },
+        {
+          "expr": "changes_worker_python_threads_active",
+          "legendFormat": "Python threads"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "timeseries",
+      "id": 310,
+      "title": "Process CPU: User vs System Time",
+      "description": "Rate of CPU seconds consumed in user-space vs kernel-space. User time is spent executing application code (Python). System time is spent on OS calls (I/O, network, syscalls). A high system-to-user ratio may indicate excessive I/O or context switching.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 20,
+            "lineWidth": 2
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "expr": "rate(changes_worker_process_cpu_user_seconds_total[5m])",
+          "legendFormat": "User CPU /s"
+        },
+        {
+          "expr": "rate(changes_worker_process_cpu_system_seconds_total[5m])",
+          "legendFormat": "System CPU /s"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "timeseries",
+      "id": 311,
+      "title": "Process Memory Over Time",
+      "description": "RSS and VMS memory usage over time. RSS (Resident Set Size) is the actual physical RAM footprint. VMS (Virtual Memory Size) includes all allocated virtual memory. Watch for a steadily climbing RSS which may indicate a memory leak.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          },
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_process_memory_rss_bytes",
+          "legendFormat": "RSS"
+        },
+        {
+          "expr": "changes_worker_process_memory_vms_bytes",
+          "legendFormat": "VMS"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "timeseries",
+      "id": 312,
+      "title": "Threads Over Time",
+      "description": "OS thread count (from psutil) and Python active thread count (from threading module) over time. The OS count includes all threads (Python, GC, native). The Python count reflects only threads managed by the threading module.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 13
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_process_threads",
+          "legendFormat": "OS Threads"
+        },
+        {
+          "expr": "changes_worker_python_threads_active",
+          "legendFormat": "Python Threads"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "timeseries",
+      "id": 313,
+      "title": "Python GC Collections Rate",
+      "description": "Rate of Python garbage collection runs per generation. Gen 0 runs most frequently (short-lived objects). Gen 1 is less frequent. Gen 2 is the oldest generation and runs rarely. A spike in Gen 2 collections may cause brief latency pauses.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 13
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "expr": "rate(changes_worker_python_gc_gen0_collections_total[5m])",
+          "legendFormat": "Gen 0 /s"
+        },
+        {
+          "expr": "rate(changes_worker_python_gc_gen1_collections_total[5m])",
+          "legendFormat": "Gen 1 /s"
+        },
+        {
+          "expr": "rate(changes_worker_python_gc_gen2_collections_total[5m])",
+          "legendFormat": "Gen 2 /s"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "timeseries",
+      "id": 314,
+      "title": "Python GC Object Counts",
+      "description": "Number of objects tracked by Python's garbage collector in each generation. Gen 0 holds newly created objects. Objects that survive a Gen 0 collection are promoted to Gen 1, then Gen 2. A growing Gen 2 count may indicate long-lived object accumulation.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 21
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_python_gc_gen0_count",
+          "legendFormat": "Gen 0 objects"
+        },
+        {
+          "expr": "changes_worker_python_gc_gen1_count",
+          "legendFormat": "Gen 1 objects"
+        },
+        {
+          "expr": "changes_worker_python_gc_gen2_count",
+          "legendFormat": "Gen 2 objects"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "timeseries",
+      "id": 315,
+      "title": "System CPU & Memory %",
+      "description": "Host-level CPU utilization and memory usage percentage. These reflect the entire system (container or VM), not just the worker process. High system CPU with low process CPU may indicate noisy neighbors or other processes competing for resources.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 21
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_system_cpu_percent",
+          "legendFormat": "System CPU %"
+        },
+        {
+          "expr": "changes_worker_system_memory_percent",
+          "legendFormat": "System Memory %"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "timeseries",
+      "id": 316,
+      "title": "System Memory",
+      "description": "Host-level memory breakdown: total physical RAM, memory currently used, and memory available (including buffers/cache). The gap between used and available is reclaimable memory. Swap usage is shown separately to detect memory pressure.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 29
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          },
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_system_memory_total_bytes",
+          "legendFormat": "Total"
+        },
+        {
+          "expr": "changes_worker_system_memory_used_bytes",
+          "legendFormat": "Used"
+        },
+        {
+          "expr": "changes_worker_system_memory_available_bytes",
+          "legendFormat": "Available"
+        },
+        {
+          "expr": "changes_worker_system_swap_used_bytes",
+          "legendFormat": "Swap Used"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "timeseries",
+      "id": 317,
+      "title": "System Disk",
+      "description": "Disk space on the partition where the worker stores data (checkpoints, dead letters, CBL databases, logs). 'Free' is the space available to the process. Monitor 'Disk %' \u2014 when the disk fills up, checkpoint saves and dead letter writes will fail.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 29
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          },
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_system_disk_total_bytes",
+          "legendFormat": "Total"
+        },
+        {
+          "expr": "changes_worker_system_disk_used_bytes",
+          "legendFormat": "Used"
+        },
+        {
+          "expr": "changes_worker_system_disk_free_bytes",
+          "legendFormat": "Free"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "timeseries",
+      "id": 318,
+      "title": "Network I/O (TX \u25b2 / RX \u25bc)",
+      "description": "Host network throughput in the classic TX-positive / RX-negative style. Transmitted bytes (TX) are shown above the axis; received bytes (RX) are mirrored below. This makes it easy to visually compare inbound vs outbound traffic and spot asymmetry.",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 37
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 30,
+            "lineWidth": 2,
+            "axisCenteredZero": true,
+            "axisGridShow": true
+            },
+            "unit": "Bps"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RX bytes /s"
+            },
+            "properties": [
+              {
+                "id": "custom.transform",
+                "value": "negative-Y"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RX packets /s"
+            },
+            "properties": [
+              {
+                "id": "custom.transform",
+                "value": "negative-Y"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "expr": "rate(changes_worker_system_network_bytes_sent_total[5m])",
+          "legendFormat": "TX bytes /s"
+        },
+        {
+          "expr": "rate(changes_worker_system_network_bytes_recv_total[5m])",
+          "legendFormat": "RX bytes /s"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "timeseries",
+      "id": 319,
+      "title": "Network Packets & Errors (TX \u25b2 / RX \u25bc)",
+      "description": "Host network packet rates and errors in TX-positive / RX-negative style. Packet errors indicate NIC-level problems (driver issues, buffer overruns, CRC failures). Even a small sustained error rate should be investigated as it may cause retransmissions.",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 37
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 20,
+            "lineWidth": 2,
+            "axisCenteredZero": true,
+            "axisGridShow": true
+            },
+            "unit": "pps"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RX packets /s"
+            },
+            "properties": [
+              {
+                "id": "custom.transform",
+                "value": "negative-Y"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "RX errors /s"
+            },
+            "properties": [
+              {
+                "id": "custom.transform",
+                "value": "negative-Y"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "expr": "rate(changes_worker_system_network_packets_sent_total[5m])",
+          "legendFormat": "TX packets /s"
+        },
+        {
+          "expr": "rate(changes_worker_system_network_packets_recv_total[5m])",
+          "legendFormat": "RX packets /s"
+        },
+        {
+          "expr": "rate(changes_worker_system_network_errout_total[5m])",
+          "legendFormat": "TX errors /s"
+        },
+        {
+          "expr": "rate(changes_worker_system_network_errin_total[5m])",
+          "legendFormat": "RX errors /s"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "timeseries",
+      "id": 320,
+      "title": "Storage: Log & CBL DB Size",
+      "description": "Size of the worker's log directory and Couchbase Lite database on disk. The log directory grows with log output and rotation settings. The CBL DB size reflects local replication state. Monitor these to prevent disk exhaustion in the container.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 47
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          },
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_log_dir_size_bytes",
+          "legendFormat": "Log Dir"
+        },
+        {
+          "expr": "changes_worker_cbl_db_size_bytes",
+          "legendFormat": "CBL DB"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "timeseries",
+      "id": 321,
+      "title": "Open File Descriptors Over Time",
+      "description": "Number of open file descriptors over time. Each network connection, open file, and pipe consumes an FD. A monotonically increasing trend indicates a leak. Most Linux systems default to a 1024 FD limit per process \u2014 approaching this causes 'Too many open files' errors.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 47
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_process_open_fds",
+          "legendFormat": "Open FDs"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "stat",
+      "id": 322,
+      "title": "Disk %",
+      "description": "Percentage of disk space used on the worker's data partition. Values above 85% are a warning \u2014 checkpoint saves and dead letter writes may fail if the disk fills up completely.",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 0,
+        "y": 55
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 75
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_system_disk_percent",
+          "legendFormat": "Disk %"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "stat",
+      "id": 323,
+      "title": "System CPU Count",
+      "description": "Number of logical CPU cores available to the system (container or host). Use this as context when interpreting CPU % values \u2014 e.g. a process at 200% CPU is using 2 full cores.",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 6,
+        "y": 55
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_system_cpu_count",
+          "legendFormat": "CPU Cores"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "stat",
+      "id": 324,
+      "title": "Swap Total",
+      "description": "Total swap space configured on the system. If swap is being used (see System Memory chart), the system is under memory pressure and performance will degrade due to disk-based paging.",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 12,
+        "y": 55
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_system_swap_total_bytes",
+          "legendFormat": "Swap Total"
+        }
+      ]
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "type": "stat",
+      "id": 325,
+      "title": "Swap Used",
+      "description": "Amount of swap space currently in use. Any non-zero value indicates memory pressure \u2014 the system is paging to disk. In containers this may also indicate the memory limit is too low for the workload.",
+      "gridPos": {
+        "h": 7,
+        "w": 6,
+        "x": 18,
+        "y": 55
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 1073741824
+              }
+            ]
+          },
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "expr": "changes_worker_system_swap_used_bytes",
+          "legendFormat": "Swap Used"
+        }
+      ]
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 62
+      },
+      "id": 200,
+      "title": "\u2501\u2501\u2501  INPUT (_changes Feed)  \u2501\u2501\u2501",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 63
+      },
+      "id": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Uptime",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_uptime_seconds",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Time in seconds since the change_stream_db worker process started. A reset to zero indicates a restart. Use this to track container uptime and detect unexpected restarts."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 63
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Poll Cycles",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_poll_cycles_total",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Total number of completed _changes feed poll cycles. Each cycle is one HTTP request to the Sync Gateway or Couchbase Server _changes endpoint. A steadily increasing count means the worker is actively polling for new changes."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 63
+      },
+      "id": 3,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Poll Errors",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_poll_errors_total",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Total number of _changes poll requests that returned an error (e.g. network timeout, HTTP 5xx). A rising count indicates connectivity problems between the worker and the source database. Turns red when any errors are present."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 63
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Checkpoint Seq",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_checkpoint_seq",
+          "legendFormat": "seq={{seq}}"
+        }
+      ],
+      "description": "The current sequence number stored in the checkpoint. This represents how far the worker has progressed through the _changes feed. If this value stops advancing, the worker may be stuck or the source has no new changes."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 63
+      },
+      "id": 5,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Changes Received",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_changes_received_total",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Total number of individual change entries received from the _changes feed across all poll cycles. Compare with 'Changes Processed' in the PROCESSING section to see how many were forwarded vs. filtered out."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "purple",
+                "value": null
+              }
+            ]
+          },
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 63
+      },
+      "id": 6,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Bytes Received",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_bytes_received_total",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Total bytes received from the _changes feed responses, bulk_get document fetches, and individual document GET requests. Useful for estimating network bandwidth consumption from the source database."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2,
+            "pointSize": 5,
+            "showPoints": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 67
+      },
+      "id": 10,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Changes Received Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_changes_received_total[5m])",
+          "legendFormat": "Received /s"
+        },
+        {
+          "expr": "changes_worker_last_batch_size",
+          "legendFormat": "Last Batch Size"
+        }
+      ],
+      "description": "Per-second rate of changes arriving from the _changes feed (5-minute moving average), overlaid with the size of the most recent batch. A large gap between received rate and batch size may indicate bursty traffic patterns."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 67
+      },
+      "id": 11,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "_changes Request Time (p50 / p90 / p99)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "changes_worker_changes_request_time_seconds{quantile=\"0.5\"}",
+          "legendFormat": "p50"
+        },
+        {
+          "expr": "changes_worker_changes_request_time_seconds{quantile=\"0.9\"}",
+          "legendFormat": "p90"
+        },
+        {
+          "expr": "changes_worker_changes_request_time_seconds{quantile=\"0.99\"}",
+          "legendFormat": "p99"
+        }
+      ],
+      "description": "Latency percentiles (p50, p90, p99) for the HTTP request to the _changes endpoint. High p99 values may indicate network congestion, a slow source database, or large change batches being returned. Measured in seconds."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 75
+      },
+      "id": 12,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Poll Cycles & Errors Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_poll_cycles_total[5m])",
+          "legendFormat": "Poll Cycles /s"
+        },
+        {
+          "expr": "rate(changes_worker_poll_errors_total[5m])",
+          "legendFormat": "Poll Errors /s"
+        }
+      ],
+      "description": "Per-second rate of completed poll cycles and poll errors over a 5-minute window. The ratio of errors to cycles shows the poll failure rate. Sustained errors may indicate the source endpoint is degraded or unreachable."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 50,
+            "lineWidth": 1,
+            "stacking": {
+              "mode": "normal"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 75
+      },
+      "id": 13,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Feed: Deletes & Removes Seen",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_feed_deletes_seen_total[5m])",
+          "legendFormat": "Deletes Seen /s"
+        },
+        {
+          "expr": "rate(changes_worker_feed_removes_seen_total[5m])",
+          "legendFormat": "Removes Seen /s"
+        }
+      ],
+      "description": "Rate of changes in the _changes feed that carry deleted=true or removed=true flags. Deletes mean the document was deleted; removes mean the document was removed from a Sync Gateway channel. These are counted before any filtering is applied."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 20,
+            "lineWidth": 2
+          },
+          "unit": "Bps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 83
+      },
+      "id": 14,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Bytes Received Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_bytes_received_total[5m])",
+          "legendFormat": "Bytes Received /s"
+        }
+      ],
+      "description": "Per-second byte throughput from all inbound sources (_changes feed, bulk_get, and individual doc GETs). Use this to monitor network ingress bandwidth and detect throughput anomalies or saturation."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 83
+      },
+      "id": 15,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Stream: Reconnects / Messages / Parse Errors",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_stream_reconnects_total[5m])",
+          "legendFormat": "Reconnects /s"
+        },
+        {
+          "expr": "rate(changes_worker_stream_messages_total[5m])",
+          "legendFormat": "Messages /s"
+        },
+        {
+          "expr": "rate(changes_worker_stream_parse_errors_total[5m])",
+          "legendFormat": "Parse Errors /s"
+        }
+      ],
+      "description": "Rate of WebSocket/SSE stream events. 'Messages' counts received stream frames. 'Reconnects' counts how often the stream connection was re-established. 'Parse Errors' indicates malformed messages that could not be decoded."
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 91
+      },
+      "id": 201,
+      "title": "\u2501\u2501\u2501  PROCESSING (Schema Mapping, Batches, Checkpoints, Dead Letters)  \u2501\u2501\u2501",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 92
+      },
+      "id": 20,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Changes Processed",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_changes_processed_total",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Total number of changes that were successfully processed and forwarded to the output stage. Compare with 'Changes Received' (INPUT section) \u2014 the difference equals filtered + skipped changes."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "orange",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 92
+      },
+      "id": 21,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Changes Filtered",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_changes_filtered_total",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Total number of changes that were filtered out before reaching the output stage. This includes both deleted and removed documents. A high filtered count is normal when delete/remove filtering is enabled in the configuration."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 92
+      },
+      "id": 22,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Mapper Matched",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_mapper_matched_total",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Total number of documents that matched a schema mapper definition. Only matched documents proceed to SQL operation generation. If this number is much lower than 'Changes Processed', many documents may not have a matching schema."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "yellow",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 92
+      },
+      "id": 23,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Mapper Skipped",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_mapper_skipped_total",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Total number of documents that did not match any schema mapper definition and were skipped. These documents were received but had no corresponding mapping rule. Review your mapper configuration if this number is unexpectedly high."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 92
+      },
+      "id": 24,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "SQL Ops Generated",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_mapper_ops_total",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Total number of SQL operations (INSERT, UPDATE, DELETE, UPSERT) generated by all schema mappers. A single document can produce multiple SQL ops if mapped to multiple tables. This is the total workload sent to the RDBMS."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 92
+      },
+      "id": 25,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Dead Letters",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_dead_letter_total",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Total documents written to the dead letter queue because they failed processing after all retries were exhausted. These documents need manual investigation. Any non-zero value here requires attention."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 96
+      },
+      "id": 30,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Processed / Filtered / Deleted / Removed Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_changes_processed_total[5m])",
+          "legendFormat": "Processed /s"
+        },
+        {
+          "expr": "rate(changes_worker_changes_filtered_total[5m])",
+          "legendFormat": "Filtered /s"
+        },
+        {
+          "expr": "rate(changes_worker_changes_deleted_total[5m])",
+          "legendFormat": "Deleted /s"
+        },
+        {
+          "expr": "rate(changes_worker_changes_removed_total[5m])",
+          "legendFormat": "Removed /s"
+        }
+      ],
+      "description": "Per-second rates of changes at each processing stage: Processed (forwarded), Filtered (dropped due to delete/remove rules), Deleted (filtered specifically for deleted docs), and Removed (filtered for channel-removed docs)."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 96
+      },
+      "id": 31,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Mapper: Matched / Skipped / Errors Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_mapper_matched_total[5m])",
+          "legendFormat": "Matched /s"
+        },
+        {
+          "expr": "rate(changes_worker_mapper_skipped_total[5m])",
+          "legendFormat": "Skipped /s"
+        },
+        {
+          "expr": "rate(changes_worker_mapper_errors_total[5m])",
+          "legendFormat": "Errors /s"
+        }
+      ],
+      "description": "Per-second rate of schema mapper outcomes. 'Matched' = documents that found a mapper rule. 'Skipped' = no mapper matched. 'Errors' = mapper threw an exception (e.g. missing required field, type mismatch). Errors may result in dead letters."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 104
+      },
+      "id": 32,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "SQL Ops Generated Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_mapper_ops_total[5m])",
+          "legendFormat": "SQL Ops /s"
+        }
+      ],
+      "description": "Per-second rate of SQL operations generated by all schema mappers. This represents the total SQL statement throughput being prepared for the output RDBMS. Spikes correlate with bursts of matched documents in the _changes feed."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 104
+      },
+      "id": 33,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Batches Total / Failed Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_batches_total[5m])",
+          "legendFormat": "Batches /s"
+        },
+        {
+          "expr": "rate(changes_worker_batches_failed_total[5m])",
+          "legendFormat": "Failed /s"
+        }
+      ],
+      "description": "Per-second rate of batch completions and failures. A 'batch' groups multiple changes for efficient processing. 'Failed' batches occur when the output endpoint is unreachable \u2014 their changes will be retried or dead-lettered."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 104
+      },
+      "id": 34,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Dead Letter Queue Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_dead_letter_total[5m])",
+          "legendFormat": "Dead Letters /s"
+        }
+      ],
+      "description": "Per-second rate of documents entering the dead letter queue. Any sustained rate above zero indicates persistent processing failures. Dead-lettered documents are saved locally for manual review and replay."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 112
+      },
+      "id": 35,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Batch Processing Time (p50 / p90 / p99)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "changes_worker_batch_processing_time_seconds{quantile=\"0.5\"}",
+          "legendFormat": "p50"
+        },
+        {
+          "expr": "changes_worker_batch_processing_time_seconds{quantile=\"0.9\"}",
+          "legendFormat": "p90"
+        },
+        {
+          "expr": "changes_worker_batch_processing_time_seconds{quantile=\"0.99\"}",
+          "legendFormat": "p99"
+        }
+      ],
+      "description": "Time to process a complete batch of changes through the pipeline (schema mapping + SQL generation + output), shown as p50/p90/p99 percentiles. High values may indicate slow mapper logic, large batches, or downstream RDBMS latency."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 112
+      },
+      "id": 36,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Checkpoint Saves / Loads / Errors Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_checkpoint_saves_total[5m])",
+          "legendFormat": "Saves /s"
+        },
+        {
+          "expr": "rate(changes_worker_checkpoint_save_errors_total[5m])",
+          "legendFormat": "Save Errors /s"
+        },
+        {
+          "expr": "rate(changes_worker_checkpoint_loads_total[5m])",
+          "legendFormat": "Loads /s"
+        },
+        {
+          "expr": "rate(changes_worker_checkpoint_load_errors_total[5m])",
+          "legendFormat": "Load Errors /s"
+        }
+      ],
+      "description": "Rate of checkpoint persistence operations. 'Saves' = writing the current sequence to durable storage. 'Loads' = reading the checkpoint at startup. 'Errors' = save failed (falls back to local file). Checkpoint errors risk duplicate processing on restart."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 120
+      },
+      "id": 37,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Doc Fetches & Errors Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_docs_fetched_total[5m])",
+          "legendFormat": "Docs Fetched /s"
+        },
+        {
+          "expr": "rate(changes_worker_doc_fetch_requests_total[5m])",
+          "legendFormat": "Fetch Requests /s"
+        },
+        {
+          "expr": "rate(changes_worker_doc_fetch_errors_total[5m])",
+          "legendFormat": "Fetch Errors /s"
+        }
+      ],
+      "description": "Per-second rate of document body fetches via bulk_get or individual GET requests. These are full document retrievals needed when the _changes feed only returns metadata. 'Errors' indicates failed fetch attempts that may cause document skips."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 120
+      },
+      "id": 38,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Doc Fetch Time (p50 / p90 / p99)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "changes_worker_doc_fetch_time_seconds{quantile=\"0.5\"}",
+          "legendFormat": "p50"
+        },
+        {
+          "expr": "changes_worker_doc_fetch_time_seconds{quantile=\"0.9\"}",
+          "legendFormat": "p90"
+        },
+        {
+          "expr": "changes_worker_doc_fetch_time_seconds{quantile=\"0.99\"}",
+          "legendFormat": "p99"
+        }
+      ],
+      "description": "Latency percentiles (p50, p90, p99) for fetching document bodies via bulk_get or individual GET. High latency here adds directly to batch processing time. Values are in seconds."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 128
+      },
+      "id": 39,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Retries / Exhausted Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_retries_total[5m])",
+          "legendFormat": "Retries /s"
+        },
+        {
+          "expr": "rate(changes_worker_retry_exhausted_total[5m])",
+          "legendFormat": "Exhausted /s"
+        }
+      ],
+      "description": "Per-second rate of HTTP retry attempts across all outbound requests (source polling, doc fetches, output writes). 'Exhausted' means all retry attempts failed \u2014 these requests are abandoned and may produce dead letters."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 128
+      },
+      "id": 40,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Active Tasks",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_active_tasks",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Number of document processing tasks currently in-flight. This gauge shows the worker's concurrency level. A sustained high value relative to the configured concurrency limit indicates the worker is at capacity."
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 136
+      },
+      "id": 202,
+      "title": "\u2501\u2501\u2501  OUTPUT (HTTP & RDBMS)  \u2501\u2501\u2501",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "text": "DOWN",
+                  "color": "red"
+                },
+                "1": {
+                  "text": "UP",
+                  "color": "green"
+                }
+              },
+              "type": "value"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 137
+      },
+      "id": 50,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Output Endpoint",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_output_endpoint_up",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Whether the downstream output endpoint (RDBMS or HTTP target) is currently reachable. UP (green) = the last health check succeeded. DOWN (red) = the endpoint is unreachable and output requests will fail."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 137
+      },
+      "id": 51,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Output Requests",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_output_requests_total",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Total number of HTTP requests sent to the output endpoint (RDBMS proxy or direct HTTP target). This includes all methods (PUT, DELETE) and both successful and failed attempts."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 137
+      },
+      "id": 52,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Output Success",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_output_success_total",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Total number of output requests that received a successful HTTP response (2xx status). Compare with 'Output Requests' to calculate the overall success rate."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 137
+      },
+      "id": 53,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Output Errors",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_output_errors_total",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Total number of output requests that failed (network error, timeout, or non-2xx HTTP response). Turns red when any errors are present. Sustained errors combined with 'Output Endpoint DOWN' indicate a downstream outage."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "orange",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 137
+      },
+      "id": 54,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Output Skipped",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_output_skipped_total",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Total number of documents skipped at the output stage because no mapper produced any SQL operations for them, or the mapper returned an empty operation list. These are documents that matched no output rules."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "purple",
+                "value": null
+              }
+            ]
+          },
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 137
+      },
+      "id": 55,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "title": "Bytes Output",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "changes_worker_bytes_output_total",
+          "legendFormat": "{{src}} / {{database}}"
+        }
+      ],
+      "description": "Total bytes sent to the output endpoint across all HTTP requests. Useful for monitoring egress bandwidth to the downstream RDBMS or HTTP target and estimating data transfer costs."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 141
+      },
+      "id": 60,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Output: Requests / Success / Errors / Skipped Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_output_requests_total[5m])",
+          "legendFormat": "Requests /s"
+        },
+        {
+          "expr": "rate(changes_worker_output_success_total[5m])",
+          "legendFormat": "Success /s"
+        },
+        {
+          "expr": "rate(changes_worker_output_errors_total[5m])",
+          "legendFormat": "Errors /s"
+        },
+        {
+          "expr": "rate(changes_worker_output_skipped_total[5m])",
+          "legendFormat": "Skipped /s"
+        }
+      ],
+      "description": "Per-second rates of output HTTP requests broken down by outcome: total Requests, Success (2xx), Errors (failures), and Skipped (no-op). The gap between Requests and Success+Errors represents in-flight or queued requests."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 141
+      },
+      "id": 61,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Output Response Time (p50 / p90 / p99)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "changes_worker_output_response_time_seconds{quantile=\"0.5\"}",
+          "legendFormat": "p50"
+        },
+        {
+          "expr": "changes_worker_output_response_time_seconds{quantile=\"0.9\"}",
+          "legendFormat": "p90"
+        },
+        {
+          "expr": "changes_worker_output_response_time_seconds{quantile=\"0.99\"}",
+          "legendFormat": "p99"
+        }
+      ],
+      "description": "Latency percentiles (p50, p90, p99) for output HTTP responses. This measures the round-trip time from sending the SQL payload to receiving the RDBMS response. High p99 values may indicate slow queries, lock contention, or network issues."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 50,
+            "lineWidth": 1,
+            "stacking": {
+              "mode": "normal"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 149
+      },
+      "id": 62,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Output Requests by Method (PUT / DELETE)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_output_requests_by_method_total[5m])",
+          "legendFormat": "{{method}}"
+        }
+      ],
+      "description": "Output request rate broken down by HTTP method. PUT requests typically represent INSERT/UPDATE/UPSERT operations to the RDBMS. DELETE requests represent document deletion propagation. Stacked bars show the method mix over time."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 50,
+            "lineWidth": 1,
+            "stacking": {
+              "mode": "normal"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 149
+      },
+      "id": 63,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Output Errors by Method (PUT / DELETE)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_output_errors_by_method_total[5m])",
+          "legendFormat": "{{method}} errors"
+        }
+      ],
+      "description": "Output error rate broken down by HTTP method. Shows which operation types (PUT vs DELETE) are failing. Method-specific errors may indicate schema issues (PUT failures) or foreign key constraints (DELETE failures) in the target RDBMS."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 20,
+            "lineWidth": 2
+          },
+          "unit": "Bps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 157
+      },
+      "id": 64,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Bytes Output Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_bytes_output_total[5m])",
+          "legendFormat": "Bytes Output /s"
+        }
+      ],
+      "description": "Per-second byte throughput to the output endpoint. Use this to monitor egress bandwidth and detect throughput drops that may indicate downstream bottlenecks or network issues between the worker and the RDBMS."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 157
+      },
+      "id": 65,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Health Probes / Failures Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(changes_worker_health_probes_total[5m])",
+          "legendFormat": "Probes /s"
+        },
+        {
+          "expr": "rate(changes_worker_health_probe_failures_total[5m])",
+          "legendFormat": "Failures /s"
+        }
+      ],
+      "description": "Per-second rate of health check probes sent to the output endpoint and their failures. Probes verify the downstream RDBMS or HTTP target is reachable. Sustained probe failures will cause the worker to pause output and queue changes."
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 165
+      },
+      "id": 66,
+      "options": {
+        "legend": {
+          "displayMode": "list"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "title": "Health Probe Time (p50 / p90 / p99)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "changes_worker_health_probe_time_seconds{quantile=\"0.5\"}",
+          "legendFormat": "p50"
+        },
+        {
+          "expr": "changes_worker_health_probe_time_seconds{quantile=\"0.9\"}",
+          "legendFormat": "p90"
+        },
+        {
+          "expr": "changes_worker_health_probe_time_seconds{quantile=\"0.99\"}",
+          "legendFormat": "p99"
+        }
+      ],
+      "description": "Latency percentiles (p50, p90, p99) for health check probes to the output endpoint. These are lightweight connectivity checks. High probe latency may precede full output failures and serves as an early warning indicator."
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "tags": [
+    "change_stream_db"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Change Stream DB",
+  "uid": "change-stream-db",
+  "version": 3
+}
